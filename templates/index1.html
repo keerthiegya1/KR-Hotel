@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KR Hotel</title>
+<link rel="icon" href="static/img/logo1.jpg">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    html,body {
+      height: 100%;     /* Ensure full-page coverage */
+      margin: 0;        /* Remove default spacing */
+    }
+    body {
+      background-image: url('static/img/background.png');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      background-color: #222; /* fallback if image fails */
+    }
+    /* Style for the card images */
+    .card-img-top {
+        height: 200px; /* Fixed height for all card images */
+        object-fit: cover; /* Ensures the image covers the area without distortion */
+    }
+    /* Ensures cards have consistent height and book button is at the bottom */
+    .card.h-100 {
+        display: flex;
+        flex-direction: column;
+    }
+    .card-body {
+        flex-grow: 1; /* Allows card body to grow and push the button down */
+        display: flex;
+        flex-direction: column;
+    }
+    .card-body .btn {
+        margin-top: auto; /* Pushes the button to the bottom of the card body */
+    }
+
+</style>
+
+</head>
+<body style="height:1500px;">
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{{ url_for('home') }}">
+        <img src="static/img/logo1.jpg" class="img-rounded" alt="Logo" style="width:40px;">KR Hotel
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+<ul class="navbar-nav ms-auto"> {# Changed from navbar nav me-auto to navbar-nav ms-auto for right alignment #}
+
+<li class="nav-item">
+<a class="nav-link" href ="{{ url_for('home') }}">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href ="{{ url_for('check_dates_page') }}">
+<i class="fas fa-calendar-check"></i>
+Check Dates
+
+</a>
+</li>
+
+
+
+<li class="nav-item">
+<a class="nav-link" href ="{{ url_for('bookings') }}">Bookings</a>
+</li>
+
+
+
+</ul>
+</nav>
+<br><br>
+<br>
+
+<div class="container mt-4">
+    <h2 style="color:white;">Available Rooms</h2>
+    <div class="row">
+        {% for room in rooms %}
+        <div class="col-md-4 mb-4"> {# Added mb-4 for margin between rows of cards #}
+            <div class="card h-100"> {# Added h-100 for consistent card height #}
+                {% set image_src = 'default_room.jpg' %} {# Fallback if no matching type image is found #}
+                {% if room.type == 'Single' %}
+                    {% set image_src = 'Single.png' %}
+                {% elif room.type == 'Double' %}
+                    {% set image_src = 'Double.jpg' %}
+                {% elif room.type == 'Suite' %}
+                    {% set image_src = 'Suite.jpg' %}
+                {% elif room.type == 'Twin' %}
+                    {% set image_src = 'Twin.jpg' %}
+                {# If you add a 'Penthouse' room type to your database, this will pick up its image #}
+                {% elif room.type == 'Penthouse' %}
+                    {% set image_src = 'Penthouse.png' %}
+                {% endif %}
+                <img src="{{ url_for('static', filename='img/' + image_src) }}" class="card-img-top" alt="{{ room.type }} Room Image">
+                <div class="card-body d-flex flex-column"> {# Added d-flex flex-column for sticky button #}
+                    <h5 class="card-title">{{ room.type }} Room ({{ room.number }})</h5>
+                    <p class="card-text">Price: ${{ room.price }} per night</p>
+                    <a href="{{ url_for('book_room1', room_id=room.id, check_in=check_in, check_out=check_out, adults=num_adults, children=num_children) }}" class="btn btn-primary mt-auto">Book Now</a> {# mt-auto pushes button to bottom #}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info text-center" role="alert">
+                No rooms available for the selected criteria.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
