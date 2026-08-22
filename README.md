@@ -92,7 +92,7 @@ Screenshots of the project interface can be added here to demonstrate the applic
 
 ![Home Page](screenshots/home.png)
 
-### Room Booking Page
+### Booking Page
 
 ![Room Booking](screenshots/booking.png)
 
@@ -101,7 +101,7 @@ Screenshots of the project interface can be added here to demonstrate the applic
 ![Booking Confirmation](screenshots/confirmation.png)
 ### 🛏️ Room Booking
 
-![Room Booking](screenshots/booking.png)
+![Room Booking](screenshots/room_booking.png)
 
 
 ## 🎯 Project Objective
